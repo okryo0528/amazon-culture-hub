@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>おすすめ研修リソース</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', 'Hiragino Sans', 'Meiryo', sans-serif;
+      background: #f5f7fa; color: #232f3e; line-height: 1.7;
+    }
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: #232f3e; padding: 0 20px;
+      display: flex; align-items: center; gap: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    nav .logo { color: #ff9900; font-size: 1.4em; font-weight: bold; padding: 14px 0; white-space: nowrap; }
+    nav .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    nav a { color: #ddd; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 0.9em; transition: all 0.2s; }
+    nav a:hover, nav a:focus { background: #37475a; color: #ff9900; }
+    .hamburger { display: none; background: none; border: none; color: #ff9900; font-size: 1.6em; cursor: pointer; padding: 8px; margin-left: auto; }
+    .hero {
+      background: linear-gradient(135deg, #0e1a2b 0%, #1b2a4a 50%, #232f3e 100%);
+      color: #fff; text-align: center; padding: 70px 20px 50px;
+    }
+    .hero h1 { font-size: 2.4em; margin-bottom: 10px; }
+    .hero h1 span { color: #ff9900; }
+    .hero p { font-size: 1.1em; color: #aaa; max-width: 600px; margin: 0 auto; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+    .category { margin-bottom: 50px; }
+    .category h2 {
+      font-size: 1.5em; margin-bottom: 20px; padding: 10px 16px;
+      background: #232f3e; color: #ff9900; border-radius: 8px;
+      display: inline-block;
+    }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+    .card {
+      background: #fff; border-radius: 12px; padding: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      border-top: 4px solid #ff9900; transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+    .card .vid-title { font-size: 1.1em; font-weight: bold; color: #232f3e; margin-bottom: 4px; }
+    .card .vid-tag {
+      display: inline-block; font-size: 0.75em; padding: 2px 10px;
+      background: #fff3e0; color: #e67e00; border-radius: 20px; margin-bottom: 10px;
+    }
+    .card .vid-desc { font-size: 0.93em; color: #555; margin-bottom: 12px; }
+    .card .vid-learn { font-size: 0.85em; color: #777; margin-bottom: 14px; }
+    .card .vid-learn strong { color: #232f3e; }
+    .card .vid-link a {
+      display: inline-block; padding: 10px 22px; background: #ff0000; color: #fff;
+      text-decoration: none; border-radius: 8px; font-size: 0.9em; font-weight: bold;
+      transition: all 0.2s; box-shadow: 0 2px 8px rgba(255,0,0,0.2);
+    }
+    .card .vid-link a:hover { background: #cc0000; box-shadow: 0 4px 12px rgba(255,0,0,0.3); transform: translateY(-1px); }
+    .card .vid-link.placeholder a {
+      background: #e0e0e0; color: #999; box-shadow: none; cursor: default;
+      border: 2px dashed #ccc; pointer-events: none;
+    }
+    .back-link { text-align: center; margin: 40px 0; }
+    .back-link a {
+      display: inline-block; padding: 12px 30px; background: #ff9900; color: #fff;
+      text-decoration: none; border-radius: 8px; font-weight: bold; transition: background 0.2s;
+    }
+    .back-link a:hover { background: #e68a00; }
+    footer { background: #232f3e; color: #999; text-align: center; padding: 24px 20px; font-size: 0.85em; }
+    footer a { color: #ff9900; text-decoration: none; }
+    @media (max-width: 768px) {
+      nav { flex-wrap: wrap; padding: 10px 16px; }
+      nav .logo { font-size: 1.2em; padding: 10px 0; }
+      .hamburger { display: block; }
+      nav .nav-links { display: none; width: 100%; flex-direction: column; gap: 0; padding-top: 8px; border-top: 1px solid #37475a; }
+      nav .nav-links.open { display: flex; }
+      nav a { padding: 10px 14px; font-size: 0.95em; border-radius: 0; }
+      nav a:hover { background: #37475a; }
+      .hero { padding: 50px 16px 40px; }
+      .hero h1 { font-size: 1.7em; }
+      .hero p { font-size: 0.95em; }
+      .container { padding: 24px 16px; }
+      .category h2 { font-size: 1.2em; padding: 8px 12px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .back-link a { padding: 10px 24px; font-size: 0.9em; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="kiro.html" class="logo" style="text-decoration:none;">🎓 研修リソース</a>
+  <button class="hamburger" onclick="this.nextElementSibling.classList.toggle('open')" aria-label="メニュー">☰</button>
+  <div class="nav-links">
+    <a href="#manner">ビジネスマナー</a>
+    <a href="#tools">ツールの使い方</a>
+    <a href="#communication">コミュニケーション</a>
+    <a href="kiro.html">Culture Hub へ</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1><span>おすすめ</span>研修リソース</h1>
+  <p>新入社員・中途入社の方向けに、研修で役立つYouTube動画をまとめました</p>
+</div>
+
+<div class="container">
+
+<!-- ビジネスマナー -->
+<div class="category" id="manner">
+  <h2>🤝 ビジネスマナー</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="vid-title">上座・下座の基本</div>
+      <div class="vid-tag">席順マナー</div>
+      <div class="vid-desc">会議室、応接室、タクシー、エレベーターなど、シーン別の上座・下座のルールを解説。お客様や上司をどこに案内すべきか迷わなくなります。</div>
+      <div class="vid-learn"><strong>学べること:</strong> 席順の基本ルール / 会議室・応接室の上座 / タクシー・エレベーターでの立ち位置 / 和室と洋室の違い</div>
+      <div class="vid-link placeholder"><a href="https://youtu.be/2Wq0a1Hh7vI?si=NzLuNxvsJV4NK9-Q" target="_blank">▶ YouTubeで見る</a></div>
+    </div>
+    <div class="card">
+      <div class="vid-title">名刺交換のマナー</div>
+      <div class="vid-tag">名刺交換</div>
+      <div class="vid-desc">名刺の渡し方・受け取り方の基本から、複数人での交換の順番、名刺入れの扱い方まで。第一印象を左右する大切なビジネスマナーです。</div>
+      <div class="vid-learn"><strong>学べること:</strong> 名刺の正しい持ち方・渡し方 / 同時交換のやり方 / 受け取った名刺の置き方 / NGマナー</div>
+      <div class="vid-link placeholder"><a href="https://youtu.be/sl9jKkF8q2A?si=YyUFup09Ibz3vduv" target="_blank">▶ YouTubeで見る</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ツールの使い方 -->
+<div class="category" id="tools">
+  <h2>💻 ツールの使い方</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="vid-title">Outlook の基本操作</div>
+      <div class="vid-tag">メール・カレンダー</div>
+      <div class="vid-desc">Outlookでのメール送受信、カレンダー管理、会議招集の基本操作を解説。毎日使うツールだからこそ、最初にしっかり覚えておきたい内容です。</div>
+      <div class="vid-learn"><strong>学べること:</strong> メールの作成・返信・転送 / 署名の設定 / カレンダーで会議を設定 / フォルダ整理とルール設定</div>
+      <div class="vid-link placeholder"><a href="https://youtu.be/2OvqQgvxb0Y?si=DF2e59lSirlR2KyH" target="_blank">▶ YouTubeで見る</a></div>
+    </div>
+    <div class="card">
+      <div class="vid-title">Teams の使い方</div>
+      <div class="vid-tag">チャット・会議</div>
+      <div class="vid-desc">Microsoft Teamsでのチャット、ビデオ会議、ファイル共有の基本。リモートワークでも円滑にコミュニケーションを取るための必須スキルです。</div>
+      <div class="vid-learn"><strong>学べること:</strong> チャットの送り方 / ビデオ会議の参加・開催 / 画面共有 / チャネルとチームの使い分け</div>
+      <div class="vid-link placeholder"><a href="#" target="_blank">▶ YouTubeで見る（リンク準備中）</a></div>
+    </div>
+    <div class="card">
+      <div class="vid-title">Excel 基本操作</div>
+      <div class="vid-tag">表計算</div>
+      <div class="vid-desc">Excelの基本的な操作方法から、よく使う関数、表の作成、グラフ作成まで。業務で必ず使うスキルを効率よく学べます。</div>
+      <div class="vid-learn"><strong>学べること:</strong> セル操作と書式設定 / SUM・VLOOKUP等の基本関数 / 表・グラフの作成 / 印刷設定</div>
+      <div class="vid-link placeholder"><a href="#" target="_blank">▶ YouTubeで見る（リンク準備中）</a></div>
+    </div>
+    <div class="card">
+      <div class="vid-title">PowerPoint プレゼン資料作成</div>
+      <div class="vid-tag">プレゼン</div>
+      <div class="vid-desc">見やすいスライドの作り方、レイアウトの基本、アニメーションの使い方など。伝わるプレゼン資料を作るコツを学べます。</div>
+      <div class="vid-learn"><strong>学べること:</strong> スライドマスターの活用 / 配色・フォントの選び方 / 図解の作り方 / 発表時のコツ</div>
+      <div class="vid-link placeholder"><a href="#" target="_blank">▶ YouTubeで見る（リンク準備中）</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- コミュニケーション -->
+<div class="category" id="communication">
+  <h2>💬 コミュニケーション</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="vid-title">ビジネスメールの書き方</div>
+      <div class="vid-tag">メール</div>
+      <div class="vid-desc">件名の付け方、宛名・挨拶の書き方、本文の構成、締めの言葉まで。社内・社外メールの基本テンプレートを学べます。</div>
+      <div class="vid-learn"><strong>学べること:</strong> メールの基本構成 / 件名の書き方 / CC・BCCの使い分け / 返信・転送のマナー</div>
+      <div class="vid-link placeholder"><a href="#" target="_blank">▶ YouTubeで見る（リンク準備中）</a></div>
+    </div>
+    <div class="card">
+      <div class="vid-title">報連相（ホウレンソウ）</div>
+      <div class="vid-tag">報告・連絡・相談</div>
+      <div class="vid-desc">報告・連絡・相談の基本と、上司への伝え方のコツ。タイミングや伝える順番など、実践的なポイントを解説します。</div>
+      <div class="vid-learn"><strong>学べること:</strong> 報連相の目的と重要性 / 結論ファーストの伝え方 / 相談のタイミング / 悪い報告の仕方</div>
+      <div class="vid-link placeholder"><a href="#" target="_blank">▶ YouTubeで見る（リンク準備中）</a></div>
+    </div>
+    <div class="card">
+      <div class="vid-title">会議の進め方・議事録の書き方</div>
+      <div class="vid-tag">会議スキル</div>
+      <div class="vid-desc">効率的な会議の進行方法と、わかりやすい議事録の書き方。ファシリテーションの基本も学べます。</div>
+      <div class="vid-learn"><strong>学べること:</strong> アジェンダの作り方 / 会議のファシリテーション / 議事録のテンプレート / アクションアイテムの管理</div>
+      <div class="vid-link placeholder"><a href="#" target="_blank">▶ YouTubeで見る（リンク準備中）</a></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<div class="back-link">
+  <a href="kiro.html">← Amazon Culture Hub に戻る</a>
+</div>
+
+<script>
+  // リンクが入っているカードは自動でplaceholderを外してデザインを切り替え
+  document.querySelectorAll('.vid-link a').forEach(a => {
+    const href = a.getAttribute('href');
+    if (href && href !== '#' && href.includes('youtube.com') || href.includes('youtu.be')) {
+      a.closest('.vid-link').classList.remove('placeholder');
+      a.textContent = '▶ YouTubeで見る';
+    } else {
+      a.closest('.vid-link').classList.add('placeholder');
+      a.textContent = '🔗 リンク準備中';
+    }
+  });
+</script>
+
+<footer>
+  <p>おすすめ研修リソース — 新入社員・中途入社向け YouTube 動画まとめ</p>
+  <p style="margin-top:8px;">&copy; 2026 研修リソース</p>
+</footer>
+
+</body>
+</html>

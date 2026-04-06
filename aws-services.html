@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AWS サービスガイド</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', 'Hiragino Sans', 'Meiryo', sans-serif;
+      background: #f5f7fa; color: #232f3e; line-height: 1.7;
+    }
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: #232f3e; padding: 0 20px;
+      display: flex; align-items: center; gap: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    nav .logo { color: #ff9900; font-size: 1.4em; font-weight: bold; padding: 14px 0; white-space: nowrap; }
+    nav .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    nav a { color: #ddd; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 0.9em; transition: all 0.2s; }
+    nav a:hover, nav a:focus { background: #37475a; color: #ff9900; }
+    .hamburger { display: none; background: none; border: none; color: #ff9900; font-size: 1.6em; cursor: pointer; padding: 8px; margin-left: auto; }
+    .hero {
+      background: linear-gradient(135deg, #0e1a2b 0%, #1b2a4a 50%, #232f3e 100%);
+      color: #fff; text-align: center; padding: 70px 20px 50px;
+    }
+    .hero h1 { font-size: 2.4em; margin-bottom: 10px; }
+    .hero h1 span { color: #ff9900; }
+    .hero p { font-size: 1.1em; color: #aaa; max-width: 600px; margin: 0 auto; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+    .category { margin-bottom: 50px; }
+    .category h2 {
+      font-size: 1.5em; margin-bottom: 20px; padding: 10px 16px;
+      background: #232f3e; color: #ff9900; border-radius: 8px;
+      display: inline-block;
+    }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+    .card {
+      background: #fff; border-radius: 12px; padding: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      border-top: 4px solid #ff9900; transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+    .card .svc-name { font-size: 1.15em; font-weight: bold; color: #232f3e; margin-bottom: 4px; }
+    .card .svc-tag {
+      display: inline-block; font-size: 0.75em; padding: 2px 10px;
+      background: #fff3e0; color: #e67e00; border-radius: 20px; margin-bottom: 10px;
+    }
+    .card .svc-desc { font-size: 0.93em; color: #555; margin-bottom: 12px; }
+    .card .svc-use { font-size: 0.85em; color: #777; }
+    .card .svc-use strong { color: #232f3e; }
+    .back-link { text-align: center; margin: 40px 0; }
+    .back-link a {
+      display: inline-block; padding: 12px 30px; background: #ff9900; color: #fff;
+      text-decoration: none; border-radius: 8px; font-weight: bold; transition: background 0.2s;
+    }
+    .back-link a:hover { background: #e68a00; }
+    footer { background: #232f3e; color: #999; text-align: center; padding: 24px 20px; font-size: 0.85em; }
+    footer a { color: #ff9900; text-decoration: none; }
+    @media (max-width: 768px) {
+      nav { flex-wrap: wrap; padding: 10px 16px; }
+      nav .logo { font-size: 1.2em; padding: 10px 0; }
+      .hamburger { display: block; }
+      nav .nav-links { display: none; width: 100%; flex-direction: column; gap: 0; padding-top: 8px; border-top: 1px solid #37475a; }
+      nav .nav-links.open { display: flex; }
+      nav a { padding: 10px 14px; font-size: 0.95em; border-radius: 0; }
+      nav a:hover { background: #37475a; }
+      .hero { padding: 50px 16px 40px; }
+      .hero h1 { font-size: 1.7em; }
+      .hero p { font-size: 0.95em; }
+      .container { padding: 24px 16px; }
+      .category h2 { font-size: 1.2em; padding: 8px 12px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .card .svc-name { font-size: 1.05em; }
+      .back-link a { padding: 10px 24px; font-size: 0.9em; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="kiro.html" class="logo" style="text-decoration:none;">☁ AWS サービスガイド</a>
+  <button class="hamburger" onclick="this.nextElementSibling.classList.toggle('open')" aria-label="メニュー">☰</button>
+  <div class="nav-links">
+    <a href="#compute">コンピューティング</a>
+    <a href="#storage">ストレージ</a>
+    <a href="#database">データベース</a>
+    <a href="#network">ネットワーク</a>
+    <a href="#security">セキュリティ</a>
+    <a href="#ai">AI / ML</a>
+    <a href="#devtools">開発者ツール</a>
+    <a href="kiro.html">Culture Hub へ</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1><span>AWS</span> サービスガイド</h1>
+  <p>主要20サービスの役割・ユースケースをカテゴリ別にまとめました</p>
+</div>
+
+<div class="container">
+
+<!-- コンピューティング -->
+<div class="category" id="compute">
+  <h2>🖥 コンピューティング</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="svc-name">Amazon EC2</div>
+      <div class="svc-tag">Elastic Compute Cloud</div>
+      <div class="svc-desc">クラウド上の仮想サーバー。必要なスペック（CPU・メモリ・ストレージ）を選んで数分で起動でき、使った分だけ課金されます。AWSで最も基本的なサービスの一つ。</div>
+      <div class="svc-use"><strong>ユースケース:</strong> Webサーバー、アプリケーションサーバー、バッチ処理、開発・テスト環境</div>
+    </div>
+    <div class="card">
+      <div class="svc-name">AWS Lambda</div>
+      <div class="svc-tag">サーバーレスコンピューティング</div>
+      <div class="svc-desc">サーバーの管理不要でコードを実行できるサービス。イベント（APIリクエスト、ファイルアップロードなど）をトリガーに関数が自動実行されます。実行時間に対してのみ課金。</div>
+      <div class="svc-use"><strong>ユースケース:</strong> API バックエンド、データ変換、リアルタイム処理、定期バッチ</div>
+    </div>
+    <div class="card">
+      <div class="svc-name">Amazon ECS / EKS</div>
+      <div class="svc-tag">コンテナオーケストレーション</div>
+      <div class="svc-desc">Dockerコンテナを大規模に実行・管理するサービス。ECSはAWS独自のオーケストレーター、EKSはKubernetesのマネージドサービスです。Fargateと組み合わせればサーバーレスでコンテナ実行も可能。</div>
+      <div class="svc-use"><strong>ユースケース:</strong> マイクロサービス、CI/CDパイプライン、機械学習ワークロード</div>
+    </div>
+  </div>
+</div>
+
+<!-- ストレージ -->
+<div class="category" id="storage">
+  <h2>💾 ストレージ</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="svc-name">Amazon S3</div>
+      <div class="svc-tag">Simple Storage Service</div>
+      <div class="svc-desc">ほぼ無制限にデータを保存できるオブジェクトストレージ。99.999999999%（イレブンナイン）の耐久性を誇ります。静的Webサイトのホスティングやデータレイクの基盤としても利用されます。</div>
+      <div class="svc-use"><strong>ユースケース:</strong> バックアップ、静的サイトホスティング、データレイク、ログ保存</div>
+    </div>
+    <div class="card">
+      <div class="svc-name">Amazon EBS</div>
+      <div class="svc-tag">Elastic Block Store</div>
+      <div class="svc-desc">EC2インスタンスに接続するブロックストレージ。HDDのようにOSやデータベースのデータを保存します。スナップショット機能でバックアップも簡単。</div>
+      <div class="svc-use"><strong>ユースケース:</strong> データベースストレージ、ブートボリューム、トランザクション処理</div>
+    </div>
+    <div class="card">
+      <div class="svc-name">Amazon EFS</div>
+      <div class="svc-tag">Elastic File System</div>
+      <div class="svc-desc">複数のEC2インスタンスから同時にアクセスできる共有ファイルシステム。NFSプロトコル互換で、容量は自動的にスケールします。</div>
+      <div class="svc-use"><strong>ユースケース:</strong> コンテンツ管理、共有ストレージ、機械学習データ共有</div>
+    </div>
+  </div>
+</div>
+
+<!-- データベース -->
+<div class="category" id="database">
+  <h2>🗄 データベース</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="svc-name">Amazon RDS</div>
+      <div class="svc-tag">Relational Database Service</div>
+      <div class="svc-desc">MySQL、PostgreSQL、Oracle、SQL Serverなどのリレーショナルデータベースをマネージドで運用できるサービス。パッチ適用、バックアップ、フェイルオーバーを自動化。</div>
+      <div class="svc-use"><strong>ユースケース:</strong> Webアプリのバックエンド、業務システム、ERP</div>
+    </div>
+    <div class="card">
+      <div class="svc-name">Amazon DynamoDB</div>
+      <div class="svc-tag">NoSQL データベース</div>
+      <div class="svc-desc">ミリ秒単位のレスポンスを実現するフルマネージドNoSQLデータベース。キーバリュー型で、どんな規模でも一貫したパフォーマンスを提供します。</div>
+      <div class="svc-use"><strong>ユースケース:</strong> ゲームのリーダーボード、IoTデータ、セッション管理、カート機能</div>
+    </div>
+    <div class="card">
+      <div class="svc-name">Amazon Aurora</div>
+      <div class="svc-tag">高性能リレーショナルDB</div>
+      <div class="svc-desc">AWS独自開発のリレーショナルデータベース。MySQL/PostgreSQL互換で、標準的なMySQLの最大5倍、PostgreSQLの最大3倍のスループットを実現。自動スケーリングとマルチAZレプリケーション対応。</div>
+      <div class="svc-use"><strong>ユースケース:</strong> 高トラフィックWebアプリ、SaaS、エンタープライズアプリ</div>
+    </div>
+  </div>
+</div>
+
+<!-- ネットワーク -->
+<div class="category" id="network">
+  <h2>🌐 ネットワーク・配信</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="svc-name">Amazon VPC</div>
+      <div class="svc-tag">Virtual Private Cloud</div>
+      <div class="svc-desc">AWS上に自分専用の仮想ネットワークを構築するサービス。サブネット、ルートテーブル、セキュリティグループなどを設定し、リソースのネットワークを完全にコントロールできます。</div>
+      <div class="svc-use"><strong>ユースケース:</strong> セキュアなネットワーク構築、マルチティアアーキテクチャ、ハイブリッドクラウド接続</div>
+    </div>
+    <div class="card">
+      <div class="svc-name">Amazon CloudFront</div>
+      <div class="svc-tag">CDN（コンテンツ配信）</div>
+      <div class="svc-desc">世界中のエッジロケーションからコンテンツを高速配信するCDNサービス。静的ファイル、動画、APIレスポンスなどをユーザーに近い場所からキャッシュ配信し、レイテンシーを削減。</div>
+      <div class="svc-use"><strong>ユースケース:</strong> Webサイト高速化、動画ストリーミング、API アクセラレーション</div>
+    </div>
+    <div class="card">
+      <div class="svc-name">Amazon Route 53</div>
+      <div class="svc-tag">DNS サービス</div>
+      <div class="svc-desc">高可用性・低レイテンシーのDNSサービス。ドメイン名の登録、DNSルーティング、ヘルスチェックを提供。トラフィックを地理的に最適なエンドポイントに振り分けることも可能。</div>
+      <div class="svc-use"><strong>ユースケース:</strong> ドメイン管理、フェイルオーバー、地理的ルーティング</div>
+    </div>
+  </div>
+</div>
+
+<!-- セキュリティ -->
+<div class="category" id="security">
+  <h2>🔒 セキュリティ・ID管理</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="svc-name">AWS IAM</div>
+      <div class="svc-tag">Identity and Access Management</div>
+      <div class="svc-desc">AWSリソースへのアクセスを安全に管理するサービス。ユーザー、グループ、ロールを作成し、きめ細かいアクセス権限をJSON形式のポリシーで定義します。AWSセキュリティの基盤。</div>
+      <div class="svc-use"><strong>ユースケース:</strong> ユーザー管理、最小権限の原則の実装、クロスアカウントアクセス</div>
+    </div>
+    <div class="card">
+      <div class="svc-name">AWS KMS</div>
+      <div class="svc-tag">Key Management Service</div>
+      <div class="svc-desc">暗号化キーの作成・管理・ローテーションを行うマネージドサービス。S3、EBS、RDSなど多くのAWSサービスと統合し、データの暗号化を簡単に実現します。</div>
+      <div class="svc-use"><strong>ユースケース:</strong> データ暗号化、コンプライアンス対応、シークレット管理</div>
+    </div>
+    <div class="card">
+      <div class="svc-name">Amazon GuardDuty</div>
+      <div class="svc-tag">脅威検出</div>
+      <div class="svc-desc">機械学習を活用してAWSアカウントやワークロードへの脅威を継続的に監視・検出するサービス。VPCフローログ、CloudTrailログ、DNSログを分析し、不審なアクティビティを自動検出。</div>
+      <div class="svc-use"><strong>ユースケース:</strong> 不正アクセス検知、マルウェア検出、セキュリティ監視</div>
+    </div>
+  </div>
+</div>
+
+<!-- AI / ML -->
+<div class="category" id="ai">
+  <h2>🤖 AI / 機械学習</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="svc-name">Amazon SageMaker</div>
+      <div class="svc-tag">機械学習プラットフォーム</div>
+      <div class="svc-desc">機械学習モデルの構築・トレーニング・デプロイを一貫して行えるフルマネージドプラットフォーム。Jupyter Notebook環境、組み込みアルゴリズム、自動モデルチューニング機能を提供。</div>
+      <div class="svc-use"><strong>ユースケース:</strong> 予測分析、レコメンデーション、画像認識、自然言語処理</div>
+    </div>
+    <div class="card">
+      <div class="svc-name">Amazon Bedrock</div>
+      <div class="svc-tag">生成AI基盤サービス</div>
+      <div class="svc-desc">Anthropic Claude、Meta Llama、Amazon Novaなどの基盤モデルをAPI経由で利用できるマネージドサービス。RAG（検索拡張生成）やエージェント機能も提供し、企業の生成AIアプリ開発を支援。</div>
+      <div class="svc-use"><strong>ユースケース:</strong> チャットボット、文書要約、コード生成、ナレッジベース検索</div>
+    </div>
+  </div>
+</div>
+
+<!-- 開発者ツール -->
+<div class="category" id="devtools">
+  <h2>🛠 開発者ツール・管理</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="svc-name">AWS CloudFormation</div>
+      <div class="svc-tag">Infrastructure as Code</div>
+      <div class="svc-desc">JSONまたはYAMLのテンプレートでAWSリソースをコードとして定義・プロビジョニングするサービス。インフラの構成をバージョン管理し、再現可能なデプロイを実現します。</div>
+      <div class="svc-use"><strong>ユースケース:</strong> インフラ自動構築、環境の複製、マルチリージョン展開</div>
+    </div>
+    <div class="card">
+      <div class="svc-name">Amazon CloudWatch</div>
+      <div class="svc-tag">モニタリング・ログ管理</div>
+      <div class="svc-desc">AWSリソースとアプリケーションのメトリクス収集、ログ管理、アラーム設定を行う監視サービス。ダッシュボードでリアルタイムに状況を可視化し、異常時に自動アクションを実行。</div>
+      <div class="svc-use"><strong>ユースケース:</strong> パフォーマンス監視、ログ分析、オートスケーリングトリガー、障害検知</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<div class="back-link">
+  <a href="kiro.html">← Amazon Culture Hub に戻る</a>
+</div>
+
+<footer>
+  <p>AWS サービスガイド — 主要サービスの役割とユースケース</p>
+  <p style="margin-top:8px;">本ページの情報は公開情報に基づいて作成されています。最新情報は <a href="https://aws.amazon.com/jp/" target="_blank">AWS公式サイト</a> をご確認ください。</p>
+  <p style="margin-top:8px;">&copy; 2026 AWS サービスガイド</p>
+</footer>
+
+</body>
+</html>
